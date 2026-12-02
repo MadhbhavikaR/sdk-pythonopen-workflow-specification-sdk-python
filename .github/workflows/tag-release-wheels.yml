@@ -104,8 +104,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         shell: bash
         run: |
-          # Creating a GitHub Release also triggers the repository's existing
-          # python-release.yml workflow, which publishes to PyPI.
+          # Upload only the distributions built and verified by this workflow.
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" \
               --title "$RELEASE_TAG" \
